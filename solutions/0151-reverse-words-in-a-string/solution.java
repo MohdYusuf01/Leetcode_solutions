@@ -1,0 +1,19 @@
+class Solution {
+    public String reverseWords(String s) {
+     	s = s.trim();
+		return Reverse(s);
+	}
+	
+	public static String Reverse(String s) {
+		String [] arr = s.split(" +");
+		String ans = "";
+		for(int i = arr.length-1; i>=0; i--) {
+			ans+=arr[i]+ " ";
+		}
+		ans = ans.trim();
+		return ans;
+		
+	}
+
+}
+

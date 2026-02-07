@@ -1,7 +1,7 @@
 class Solution {
     public List<List<String>> solveNQueens(int n) {
          boolean[][] board = new boolean[n][n];
-        return solve(board,0,n);
+        return solve(board, 0, n);
     }
 
      public static List<List<String>> solve(boolean[][] board, int row, int tq) {
@@ -60,3 +60,4 @@ class Solution {
         return true;
     }
 }
+

@@ -8,50 +8,27 @@
  *     ListNode(int val, ListNode next) { this.val = val; this.next = next; }
  * }
  */
+ import java.util.*;
 class Solution {
     public ListNode mergeKLists(ListNode[] lists) {
-
-        if (lists == null || lists.length == 0) {
-            return null;
+        PriorityQueue<ListNode> pq= new PriorityQueue<>((a,b)-> a.val-b.val);
+        for(int i=0;i<lists.length;i++)
+        {
+            if(lists[i]!= null)
+            pq.add(lists[i]);
         }
-
-        int interval = 1;
-
-        while (interval < lists.length) {
-            for (int i = 0; i + interval < lists.length; i += interval * 2) {
-                lists[i] = mergeTwoLists(lists[i], lists[i + interval]);
-            }
-
-            interval *= 2;
-        }
-
-        return lists[0];
-    }
-
-    public ListNode mergeTwoLists(ListNode list1, ListNode list2) {
-        ListNode Dummy = new ListNode();
-        ListNode temp = Dummy;
-        while (list1 != null && list2 != null) {
-            if (list1.val < list2.val) {
-                Dummy.next = list1;
-                list1 = list1.next;
-                Dummy = Dummy.next;
-            } else {
-                Dummy.next = list2;
-                list2 = list2.next;
-                Dummy = Dummy.next;
+        ListNode dummy= new ListNode();
+        ListNode temp= dummy;
+        while(!pq.isEmpty())
+        {
+            ListNode rn= pq.poll();
+            dummy.next= rn;
+            dummy= dummy.next;
+            if(rn.next!= null)
+            {
+                pq.add(rn.next);
             }
         }
-
-        if (list1 != null) {
-            Dummy.next = list1;
-        }
-        if (list2 != null) {
-            Dummy.next = list2;
-        }
-
         return temp.next;
-
     }
 }
-

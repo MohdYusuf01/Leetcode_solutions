@@ -13,7 +13,6 @@ int[] dc = {0,0,-1,1};
 
         Queue<int[]> q = new LinkedList<>();
 
-        // Multi-source BFS
         for(int i=0;i<n;i++){
             for(int j=0;j<n;j++){
                 if(grid.get(i).get(j)==1){

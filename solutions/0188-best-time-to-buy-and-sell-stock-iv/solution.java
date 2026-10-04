@@ -7,7 +7,6 @@ class Solution {
             return 0;
         }
 
-        // If k is large enough, this becomes unlimited transactions
         if (k >= n / 2) {
             int profit = 0;
 
@@ -20,8 +19,6 @@ class Solution {
             return profit;
         }
 
-        // buy[t]  = maximum profit after buying for transaction t
-        // sell[t] = maximum profit after selling transaction t
         int[] buy = new int[k + 1];
         int[] sell = new int[k + 1];
 
@@ -33,13 +30,11 @@ class Solution {
 
             for (int t = 1; t <= k; t++) {
 
-                // Buy for transaction t
                 buy[t] = Math.max(
                     buy[t],
                     sell[t - 1] - price
                 );
 
-                // Sell transaction t
                 sell[t] = Math.max(
                     sell[t],
                     buy[t] + price

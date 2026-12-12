@@ -1,32 +1,29 @@
-import java.util.Arrays;
-
 class Solution {
     public int smallestDistancePair(int[] nums, int k) {
         Arrays.sort(nums);
 
-        int left = 0;
-        int right = nums[nums.length - 1] - nums[0];
+        int low = 0;
+        int high = nums[nums.length - 1] - nums[0];
 
-        while (left < right) {
-            int mid = left + (right - left) / 2;
+        while (low < high) {
+            int mid = low + (high - low) / 2;
 
             if (countPairs(nums, mid) >= k) {
-                right = mid;
+                high = mid;
             } else {
-                left = mid + 1;
+                low = mid + 1;
             }
         }
 
-        return left;
+        return low;
     }
 
-    private int countPairs(int[] nums, int maxDistance) {
+    private int countPairs(int[] nums, int distance) {
         int count = 0;
         int left = 0;
 
         for (int right = 0; right < nums.length; right++) {
-
-            while (nums[right] - nums[left] > maxDistance) {
+            while (nums[right] - nums[left] > distance) {
                 left++;
             }
 
@@ -36,3 +33,4 @@ class Solution {
         return count;
     }
 }
+

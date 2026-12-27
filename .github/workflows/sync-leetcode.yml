@@ -1,9 +1,7 @@
 name: Sync LeetCode Solutions
 
 on:
-  workflow_dispatch:
-  schedule:
-    - cron: "0 */6 * * *" # Runs automatically every 6 hours
+  workflow_dispatch: # Manual trigger only (future auto-sync handled by Chrome extension)
 
 permissions:
   contents: write
